@@ -10,7 +10,7 @@
 <dependency>
   <groupId>com.baidu.iot</groupId>
   <artifactId>iot-device-sdk-avatar-deviceside</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>1.0.2</version>
 </dependency>
 ```
 # 上报reported
