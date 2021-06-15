@@ -88,8 +88,7 @@ Usage: <main class> [options]
     --help
       Show help
     --includeLowerLevel
-      Whether the log level should include the lower levels, such as INFO 
-      leven would include WARN and ERROR
+      Whether the log level should include the lower levels, such as INFO leven would include WARN and ERROR
       Default: true
   * --iotCoreId
       Receive logs from this iotCore
