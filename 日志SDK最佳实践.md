@@ -8,7 +8,7 @@
 
 日志格式：protobuf格式的二进制数据（Protobuf是Google开源的一款类似于Json，XML数据交换格式，其内部数据是纯二进制格式，不依赖于语言和平台，具有简单，数据量小，快速等优点。目前用于序列化与反序列化官方支持的语言有C++，C#， GO， JAVA， PYTHON等）。
 
-#使用场景
+# 使用场景
 本SDK解决以下问题：
 
 * 日志格式定义的proto文件通过文档传递及更新较为困难。
@@ -17,22 +17,22 @@
 * 封装一些使用限制，防止用户滥用引起资源消耗过大。
 * 提供protobuf格式数据的反序列化示例，以及如何将日志中的details序号转化为可读字符串。
 
-#开发使用步骤
+# 开发使用步骤
 
-##1、创建日志订阅者
+## 1、创建日志订阅者
 > 进入百度云控制台进行操作。
 
-##2、创建主题模板
+## 2、创建主题模板
 
 [[images/create_template.jpg]]
  
-##3、添加日志主题权限
+## 3、添加日志主题权限
 [[images/create_polcy.jpg]]
 
-##4、创建日志订阅设备身份
+## 4、创建日志订阅设备身份
 [[images/create_device.jpg]]
 
-##5、加入maven依赖
+## 5、加入maven依赖
 创建Java maven项目，引入日志sdk依赖如下：
 ```$xslt
 <dependency>
@@ -42,7 +42,7 @@
 </dependency>
 ```
 
-##6、配置并创建IotCoreLogger
+## 6、配置并创建IotCoreLogger
 ```$xslt
 String iotCoreId = "yourIoTCoreId";                 // 天工平台创建的iotcore
 String username = "yourIoTCoreId/yourDeviceKey";    // 天工平台创建的设备用户名或签名
@@ -63,7 +63,7 @@ Config config = Config.builder()
 IotCoreLoggerRegister register = new IotCoreLoggerRegister();
 IotCoreLogger logger = register.registerLogger(config).blockingGet();
 ```
-##7、Config参数说明
+## 7、Config参数说明
 * iotCoreId: 天工平台创建的iotcore id。
 * groupKey: 日志接收者所属的group，同一group中的IotCoreLogger共享所有的日志信息，默认为每次不同的随机值。可参考kafka consumer group进行理解。
 * logLevel: 接收日志的级别，可选ERROR、WARN、INFO、DEBUG，级别由低至高。
@@ -72,7 +72,7 @@ IotCoreLogger logger = register.registerLogger(config).blockingGet();
 * clientPoolSize: 内部创建的mqtt client数量，最大100。可根据所接收的日志规模及速率适量选取，每个client最低支持100 qps的日志。
 * mqttConfig: 内部mqtt client使用相关配置，使用百度云创建的日志设备身份信息进行创建。
 
-##8、接收日志
+## 8、接收日志
 > 日志接收提供rx风格的订阅接口，使用示例如下：
 ```$xslt
 logger.receive().subscribeWith(new DisposableObserver<LogEntry>() {
@@ -95,7 +95,7 @@ logger.receive().subscribeWith(new DisposableObserver<LogEntry>() {
     }
 });
 ```
-##9、日志解析
+## 9、日志解析
 sdk提供的日志LogEntry为proto中定义的原始日志格式，如需进一步的解析details中key值的含义，可参考iotcore-logger-standalone中的解析方式。
 
 #零代码快速使用
