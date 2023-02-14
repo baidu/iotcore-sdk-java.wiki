@@ -8,7 +8,8 @@
 * 具体的日志订阅包含特定的日志topic格式、iotcore提供的共享订阅等对用户有一定接入门槛的内容。
 * 封装一些使用限制，防止用户滥用引起服务资源消耗过大。
 
-#maven依赖
+# maven依赖
+
 ```$xslt
 <dependency>
   <groupId>com.baidu.iot</groupId>
@@ -16,8 +17,8 @@
   <version>1.0.3</version>
 </dependency>
 ```
-#使用说明
-##配置创建IotCoreLogger
+# 使用说明
+## 配置创建IotCoreLogger
 ```$xslt
 String iotCoreId = "yourIoTCoreId";                 // 天工平台创建的iotcore
 String username = "yourIoTCoreId/yourDeviceKey";    // 天工平台创建的设备用户名或签名
@@ -38,7 +39,7 @@ Config config = Config.builder()
 IotCoreLoggerRegister register = new IotCoreLoggerRegister();
 IotCoreLogger logger = register.registerLogger(config).blockingGet();
 ```
-###Config配置说明
+### Config配置说明
 * iotCoreId: 天工平台创建的iotcore
 * groupKey: 日志接收者所属的group，同一group中的IotCoreLogger共享所有的日志信息，默认为每次不同的随机值。可参考kafka consumer group进行理解。
 * logLevel: 接收日志的级别，可选ERROR、WARN、INFO、DEBUG，级别由低至高。
@@ -48,7 +49,7 @@ IotCoreLogger logger = register.registerLogger(config).blockingGet();
 * mqttConfig: 内部mqtt client使用相关配置。
 > mqtt连接身份需要具有日志主题的订阅权限，主体格式参考[LogLevel](https://github.com/baidu/iotcore-sdk-java/blob/main/iotcore-log-sdk/src/main/java/com/baidu/iot/log/sdk/enums/LogLevel.java)，权限配置见[官网地址](https://cloud.baidu.com/product/iot.html)
 
-##接收日志
+## 接收日志
 > 日志接收提供rx风格的订阅接口
 ```$xslt
 logger.receive().subscribeWith(new DisposableObserver<LogEntry>() {
@@ -71,10 +72,10 @@ logger.receive().subscribeWith(new DisposableObserver<LogEntry>() {
     }
 });
 ```
-##日志解析
+## 日志解析
 sdk提供的日志LogEntry为proto中定义的原始日志格式，如需进一步的解析details中key值的含义，可参考iotcore-logger-standalone中的解析方式。
 
-##快速开始使用
+## 快速开始使用
 为了进一步降低iotcore-log-sdk的理解及使用难度，提供了iotcore-logger-standalone模块，可以直接下载运行使用。运行参数如下：
 ```$xslt
 Usage: <main class> [options]
