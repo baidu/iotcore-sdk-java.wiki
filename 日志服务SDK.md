@@ -13,7 +13,7 @@
 ```$xslt
 <dependency>
   <groupId>com.baidu.iot</groupId>
-  <artifactId>iotcore-log-sdk</artifactId>
+  <artifactId>iotcore-logger-sdk</artifactId>
   <version>1.0.4</version>
 </dependency>
 ```
