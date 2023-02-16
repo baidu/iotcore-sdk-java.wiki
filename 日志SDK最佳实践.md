@@ -96,7 +96,7 @@ logger.receive().subscribeWith(new DisposableObserver<LogEntry>() {
 });
 ```
 ## 9、日志解析
-sdk提供的日志LogEntry为proto中定义的原始日志格式，如需进一步的解析details中key值的含义，可参考iotcore-logger-standalone中的解析方式。
+sdk提供的日志LogEntry为proto中定义的原始日志格式，如需进一步的解析details中key值的含义，可参考iotcore-logger-standalone中的解析方式[https://github.com/baidu/iotcore-sdk-java/blob/main/iotcore-logger/iotcore-logger-standalone/src/main/java/com/baidu/iot/logger/standalone/Main.java]。
 
 #零代码快速使用
 为了进一步降低iotcore-log-sdk的理解及使用难度，提供了iotcore-logger-standalone模块，可以直接[下载]()运行。运行参数如下：
