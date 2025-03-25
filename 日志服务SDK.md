@@ -47,7 +47,7 @@ IotCoreLogger logger = register.registerLogger(config).blockingGet();
 * deviceKeys: 执行设备名称列表，只接收特定设备的运行日志。
 * clientPoolSize: 内部创建的mqtt client数量，最大100。可根据所接收的日志规模及速率适量选取，每个client最低支持100 qps的日志。
 * mqttConfig: 内部mqtt client使用相关配置。
-> mqtt连接身份需要具有日志主题的订阅权限，主体格式参考[LogLevel](https://github.com/baidu/iotcore-sdk-java/blob/main/iotcore-log-sdk/src/main/java/com/baidu/iot/log/sdk/enums/LogLevel.java)，权限配置见[官网地址](https://cloud.baidu.com/product/iot.html)
+> mqtt连接身份需要具有日志主题的订阅权限，主体格式参考[LogLevel](https://github.com/baidu/iotcore-sdk-java/blob/main/iotcore-logger/iotcore-logger-sdk/src/main/java/com/baidu/iot/log/sdk/enums/LogLevel.java)，权限配置见[官网地址](https://cloud.baidu.com/product/iot.html)
 
 ## 接收日志
 > 日志接收提供rx风格的订阅接口
